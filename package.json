@@ -1,0 +1,12 @@
+{
+  "name": "branch-impact-ai",
+  "version": "0.2.0",
+  "description": "分支改动 + 影响范围 + AI 测试要点分析工具(原型)",
+  "type": "module",
+  "bin": { "impact": "src/cli.js" },
+  "scripts": {
+    "analyze": "node src/cli.js",
+    "server": "node src/server.js"
+  },
+  "engines": { "node": ">=18" }
+}
