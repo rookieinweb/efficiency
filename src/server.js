@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { analyze } from './analyze.js';
 import { git } from './git.js';
+import { listChangeRequests } from './codeup.js';
 import { config, ROOT } from './config.js';
 
 const PORT = Number(process.env.PORT || 3100);
@@ -50,6 +51,9 @@ const server = http.createServer(async (req, res) => {
       if (!list.includes(rp)) list.push(rp);
       saveRepos(list);
       return send(res, 200, list);
+    }
+    if (p === '/api/codeup/mrs') {
+      return send(res, 200, await listChangeRequests({ search: url.searchParams.get('search') || undefined }));
     }
     if (p === '/api/branches') {
       const repo = url.searchParams.get('repo');

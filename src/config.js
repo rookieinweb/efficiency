@@ -20,6 +20,12 @@ export const config = {
   // 公司提供的 OpenAI 兼容网关地址,需填写到 .env
   baseUrl: (process.env.LLM_BASE_URL || '').replace(/\/+$/, ''),
   model: process.env.LLM_MODEL || 'deepseek-flash',
+  codeup: {
+    token: process.env.CODEUP_TOKEN || '',
+    orgId: process.env.CODEUP_ORG_ID || '',
+    // 中心版默认域名,Region 版/专有云请改成对应域名
+    domain: process.env.CODEUP_DOMAIN || 'openapi-rdc.aliyuncs.com',
+  },
   maxDiffChars: Number(process.env.MAX_DIFF_CHARS || 6000), // 单文件 diff 截断
   maxFileChars: Number(process.env.MAX_FILE_CHARS || 12000), // 单文件源码截断
   cacheDir: path.join(ROOT, 'data'),
